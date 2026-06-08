@@ -237,7 +237,8 @@ def generate_passing_probabilities(
 
 def plot_results(
         board_lifetimes, results, confidence_levels,
-        hyper_params = None):
+        hyper_params = None,
+        plotFname = "temp.pdf" ):
     """
     Create (and show) a contour plot of the minimum acceptable lifetime
     a board must have for `x` number of spares to survive given some
@@ -276,14 +277,15 @@ def plot_results(
         plt.plot(np.array(real_spares), np.array(measured_lifetime),
                  label=f"{c*100:.0f}%")
     plt.legend()
-    plt.xlabel("Number of spares vailable")
-    plt.ylabel("Minimum valid MTTF / year")
+    plt.xlabel("Number of spares")
+    plt.ylabel("Minimum module MTTF / year")
     plt.xticks(np.arange(0, results.shape[1]+1, 2))
     plt.ylim(0)
     plt.grid(True)
     if hyper_params is not None:
-        plt.title(f'{hyper_params["n_devices"]} active, '
+        plt.title(f'{hyper_params["n_devices"]} modules active, '
                  + f'{hyper_params["exp_lifetime"]}y operation time, '
                  + f'{hyper_params["wearout_time"]}y wearout time, '
                  + f'{hyper_params["wearout_width"]}y wearout width')
+    plt.savefig(plotFname, format="pdf")  
     return plt.show()
